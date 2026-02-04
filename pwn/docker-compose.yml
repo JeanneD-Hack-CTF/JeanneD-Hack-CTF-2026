@@ -1,0 +1,59 @@
+services:
+
+  sum_service:
+    image: sum_service:latest
+    restart: unless-stopped
+    # Required for nsjail to work properly
+    privileged: true 
+    ports:
+      - "9000:9000"
+
+  retro_level:
+    image: retro_level:latest
+    restart: unless-stopped
+    # Required for nsjail to work properly
+    privileged: true 
+    ports:
+      - "9001:9000"
+
+  pokedex:
+    image: pokedex:latest
+    restart: unless-stopped
+    # Required for nsjail to work properly
+    privileged: true 
+    ports:
+      - "9002:9000"
+
+  magic_maze:
+    image: magic_maze:latest
+    restart: unless-stopped
+    # Required for nsjail to work properly
+    privileged: true
+    ports:
+      - "9003:9000"
+
+  draconophobia:
+    image: draconophobia:latest
+    restart: unless-stopped
+    # Required for nsjail to work properly
+    privileged: true
+    ports:
+      - "9004:9000"
+
+  backend:
+    build:
+      context: ./pwncraft/server
+      dockerfile: Dockerfile
+    container_name: pwncraft-backend
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./pwncraft/client
+      dockerfile: Dockerfile
+    container_name: pwncraft-frontend
+    ports:
+      - "80:80"
+    restart: unless-stopped

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Space Invaders - NeoPixel{% endblock %}
+
+{% block content %}
+<h2>🚀 Space Invaders</h2>
+<div class="card">
+    <canvas id="gameCanvas" width="800" height="600"></canvas>
+    <p class="score">Score : <span id="score">0</span></p>
+    <div class="game-controls">
+        <p>← → : Déplacer | Espace : Tirer | P : Pause</p>
+    </div>
+</div>
+<div class="actions">
+    <a href="{{ url_for('game') }}" class="btn secondary">🔙 Retour aux jeux</a>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='game.js') }}"></script>
+{% endblock %}

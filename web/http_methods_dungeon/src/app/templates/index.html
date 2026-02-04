@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>🎮 HTTP Dungeon Quest</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <div class="hud">
+            <div class="title">🏰 HTTP METHODS DUNGEON</div>
+            <div class="subtitle">The Ancient Gateway of HTTP Rituals</div>
+        </div>
+        
+        <div class="game-screen">
+            <div class="terminal">
+                <div class="terminal-header">
+                    <span class="terminal-title">🔮 Mystical Terminal</span>
+                    <div class="terminal-controls">
+                        <span class="control"></span>
+                        <span class="control"></span>
+                        <span class="control"></span>
+                    </div>
+                </div>
+                <div class="terminal-body">
+                    <div class="message">{{ message|safe }}</div>
+                    <div class="progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: {{ progress }}%"></div>
+                        </div>
+                        <span class="progress-text">{{ progress }}/100</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="controls-panel">
+                <div class="control-title">🎯 HTTP Methods Arsenal</div>
+                <div class="methods-grid">
+                    <button class="method-btn" data-method="GET">GET</button>
+                    <button class="method-btn" data-method="POST">POST</button>
+                    <button class="method-btn" data-method="PUT">PUT</button>
+                    <button class="method-btn" data-method="DELETE">DELETE</button>
+                    <button class="method-btn" data-method="PATCH">PATCH</button>
+                    <button class="method-btn" data-method="OPTIONS">OPTIONS</button>
+                    <button class="method-btn" data-method="HEAD">HEAD</button>
+                    <button class="method-btn" data-method="TRACE">TRACE</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="status">💡 Use the correct sequence of HTTP methods to unlock the gateway...</div>
+        </div>
+    </div>
+    
+    <script>
+        document.querySelectorAll('.method-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const method = this.dataset.method;
+                fetch('/', {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                })
+                .then(response => response.text())
+                .then(html => {
+                    document.body.innerHTML = html;
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

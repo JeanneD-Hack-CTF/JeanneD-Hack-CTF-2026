@@ -1,0 +1,21 @@
+services:
+  rps-challenge:
+    build: ./Abusing_Encrypted_Saves/
+    container_name: rps
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+
+  guess-my-pokemon:
+    build: ./guess_my_pokemon/src/
+    container_name: guess-pkmn
+    ports:
+      - "5001:80"
+    restart: unless-stopped
+
+  crypto-adventure:
+    build: ./Crypto_Adventure/
+    container_name: crypto-adventure
+    ports:
+      - "5002:5002"
+    restart: unless-stopped

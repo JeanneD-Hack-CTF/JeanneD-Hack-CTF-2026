@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Bienvenue dans NeoPixel{% endblock %}
+
+{% block content %}
+<section class="intro">
+    <h2>🎮 NeoPixel</h2>
+    <p>Jouez à Space Invaders et Snake. Connectez-vous ou créez un compte pour commencer.</p>
+
+    <div class="actions">
+        <a href="{{ url_for('login') }}" class="btn">▶ Connexion</a>
+        <a href="{{ url_for('register') }}" class="btn secondary">🆕 Inscription</a>
+        <a href="{{ url_for('game') }}" class="btn secondary">👾 Jouer</a>
+    </div>
+</section>
+
+<section class="cards">
+    <div class="card">
+        <h3>🚀 Space Invaders</h3>
+        <p>Tirez sur les ennemis et défendez la Terre.</p>
+    </div>
+    <div class="card">
+        <h3>🐍 Snake</h3>
+        <p>Mangez les pommes et évitez les murs.</p>
+    </div>
+    <div class="card">
+        <h3>🏆 Profil</h3>
+        <p>Consultez votre score et votre progression.</p>
+    </div>
+</section>
+{% endblock %}

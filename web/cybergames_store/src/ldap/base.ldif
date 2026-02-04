@@ -1,0 +1,37 @@
+dn: dc=example,dc=com
+objectClass: top
+objectClass: dcObject
+objectClass: organization
+o: JWT Mania 2
+dc: example
+
+dn: cn=P4l4d1n_1mp3r14l,dc=example,dc=com
+objectClass: inetOrgPerson
+cn: P4l4d1n_1mp3r14l
+sn: user
+sn: P4l4d1n_1mp3r14l est toujours la pour vous servir, et servir l'empire bien sur
+sn: Serbe
+userPassword: password
+mail: password
+preferredLanguage: fr
+
+dn: cn=arCANE_gu@Rd1An,dc=example,dc=com
+objectClass: inetOrgPerson
+cn: arCANE_gu@Rd1An
+sn: user
+sn: Je vous protege cher voyageur
+sn: Tsevhu
+userPassword: arCANE_gu@Rd1An
+mail: arCANE_gu@Rd1An
+preferredLanguage: fr
+
+dn: cn=adminldaptest,dc=example,dc=com
+objectClass: inetOrgPerson
+cn: adminldaptest
+sn: admin
+sn: Bob, l'administrateur, oui c'est moi
+sn: Assembleur
+userPassword: abcabce
+mail: abcabce
+preferredLanguage: fr
+

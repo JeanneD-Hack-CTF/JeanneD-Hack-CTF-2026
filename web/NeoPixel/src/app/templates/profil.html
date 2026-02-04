@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Profil - NeoPixel{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <h2>👤 Bienvenue, {{ user.username }}!</h2>
+    <p style="font-size: 1.1rem; margin: 20px 0;">Rôle : <span class="badge">{{ user.role }}</span></p>
+    
+    {% if flag %}
+        <div class="log">
+            <h3>🏆 Flag :</h3>
+            <p>{{ flag }}</p>
+        </div>
+    {% else %}
+        <div class="card" style="margin: 30px 0;">
+            <p style="color: rgba(0, 255, 255, 0.8);">Vous n'avez pas encore accès au flag. Continuez à jouer et explorez !</p>
+        </div>
+    {% endif %}
+
+    <div class="actions">
+        <a href="{{ url_for('game') }}" class="btn">👾 Jouer</a>
+        <a href="{{ url_for('logout') }}" class="btn secondary">🚪 Se déconnecter</a>
+    </div>
+</div>
+{% endblock %}

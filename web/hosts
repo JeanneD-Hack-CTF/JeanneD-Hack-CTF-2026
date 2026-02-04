@@ -1,0 +1,15 @@
+# Jeanne d'Hack CTF 2026 - Challenges Web
+# Ajoutez ces lignes à votre fichier /etc/hosts (ou C:\Windows\System32\drivers\etc\hosts sur Windows)
+
+127.0.0.1    neopixel.web.jeanne-hack-ctf.org
+127.0.0.1    http_methods_dungeon.web.jeanne-hack-ctf.org
+127.0.0.1    intro.web.jeanne-hack-ctf.org
+127.0.0.1    noshare1.web.jeanne-hack-ctf.org
+127.0.0.1    noshare2.web.jeanne-hack-ctf.org
+127.0.0.1    noshare3.web.jeanne-hack-ctf.org
+127.0.0.1    ocarina1.web.jeanne-hack-ctf.org
+127.0.0.1    ocarina2.web.jeanne-hack-ctf.org
+127.0.0.1    ocarina3.web.jeanne-hack-ctf.org
+127.0.0.1    world_of_shellcraft.web.jeanne-hack-ctf.org
+127.0.0.1    cybergames_store.web.jeanne-hack-ctf.org
+127.0.0.1    menu.web.jeanne-hack-ctf.org

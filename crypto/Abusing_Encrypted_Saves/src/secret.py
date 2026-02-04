@@ -1,0 +1,1 @@
+FLAG = "JDHACK{M45t3r_0f_A3S_ch34t1nG}"

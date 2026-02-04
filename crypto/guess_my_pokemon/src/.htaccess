@@ -1,0 +1,12 @@
+RewriteEngine On
+
+# Allow direct access to assets
+RewriteRule ^assets/ - [L]
+
+# Handle API routes - redirect /api/* to api.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^api/(.*)$ api.php/$1 [L,QSA]
+
+# Serve index.html for root
+DirectoryIndex index.html

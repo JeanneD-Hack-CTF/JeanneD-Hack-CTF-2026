@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Sélection de Jeu - NeoPixel{% endblock %}
+
+{% block content %}
+<div class="intro">
+    <h2>🎮 Choisissez Votre Jeu</h2>
+    <p>Plongez dans l'univers rétro-futuriste de NeoPixel et défiez vos compétences !</p>
+</div>
+
+<div class="game-selection">
+    <a href="{{ url_for('space_invaders') }}" class="game-card">
+        <div class="game-icon">🚀</div>
+        <h3>Space Invaders</h3>
+        <p>Défendez la Terre contre l'invasion extraterrestre ! Utilisez les flèches pour bouger et Espace pour tirer.</p>
+        <div class="game-controls">
+            <p>← → : Déplacer | Espace : Tirer | P : Pause</p>
+        </div>
+    </a>
+
+    <a href="{{ url_for('snake') }}" class="game-card">
+        <div class="game-icon">🐍</div>
+        <h3>Snake</h3>
+        <p>Mangez les fruits et grandissez ! Évitez les murs et votre propre queue.</p>
+        <div class="game-controls">
+            <p>← ↑ → ↓ : Déplacer | P : Pause</p>
+        </div>
+    </a>
+</div>
+
+<div class="actions">
+    <a href="{{ url_for('index') }}" class="btn secondary">🏠 Retour à l'accueil</a>
+</div>
+{% endblock %}

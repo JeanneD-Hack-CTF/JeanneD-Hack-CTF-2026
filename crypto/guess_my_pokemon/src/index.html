@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess My Pokemon</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link href="assets/img/favicon.ico" rel="icon" type="image/x-icon">
+</head>
+<body>
+    <div class="container">
+        <div class="language-toggle">
+            <button class="lang-btn active" id="lang-en" onclick="changeLanguage('en')">🇬🇧</button>
+            <button class="lang-btn" id="lang-fr" onclick="changeLanguage('fr')">🇫🇷</button>
+        </div>
+        
+        <h1 id="title">Guess My Pokemon !</h1>
+        <p class="subtitle" id="subtitle">Can you guess the Pokemon in 3 tries?</p>
+        
+        <div class="uptime-display">
+            <span id="uptime-title">⏱️ Uptime:</span> <span class="uptime-value" id="uptime-value">00:00:00</span>
+        </div>
+        
+        <div class="game-info">
+            <p><strong id="guesses-label">Guesses Remaining:</strong> <span id="guesses-remaining">-</span></p>
+            <p id="target-pokemon" style="display: none;"><strong id="target-label">The Pokemon was:</strong> <span style="color: #667eea; font-weight: bold;" id="target-name"></span></p>
+
+            <div id="pokemon-sprite" style="text-align: center;"></div>
+            
+            <div class="encrypted-hint" id="encrypted-hint-container">
+                <h3 id="hint-title">🔐 Encrypted Hint :</h3>
+                <code id="encrypted-hint-text">-</code>
+            </div>
+            
+            <div class="guesses-list" id="guesses-list" style="display: none;">
+                <h3 id="guesses-title">Your Guesses:</h3>
+                <div id="guesses-container"></div>
+            </div>
+
+            <div id="pow-overlay" hidden>
+                <div class="pow-box">
+                    <div class="spinner"></div>
+                    <div id="pow-text">Vérification de sécurité…</div>
+                </div>
+            </div>
+            
+            <div class="flag-display" id="flag-display" style="display: none;">
+                <h3 id="flag-title">🏆 Flag:</h3>
+                <div class="flag-value" id="flag-value"></div>
+            </div>
+        </div>
+        
+        <div id="message" class="message"></div>
+        
+        <div id="game-form">
+            <div class="input-group">
+                <input type="text" id="guess-input" placeholder="Enter Pokemon name…" autocomplete="off" autofocus>
+                <button type="button" id="guess-btn" onclick="submitGuess()">Guess!</button>
+            </div>
+        </div>
+        
+        <button type="button" id="new-game-btn" class="new-game-btn" onclick="startNewGame()">🔄 New Game</button>
+        
+        <div id="loading" class="loading" style="display: none;">Loading…</div>
+    </div>
+
+    <script src="assets/js/game.js"></script>
+</body>
+</html>

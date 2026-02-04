@@ -1,0 +1,27 @@
+
+services:
+  bomb-challenge:
+    build: .
+    container_name: bomb-ctf-challenge
+    ports:
+      - "7000:7000"
+    environment:
+      # Set your actual flag here
+      - FLAG=JDHACK{1ook_l!K3_tH3_anT!-TERR0r157_h@Ve_woN}
+      # Set your admin password here
+      #- ADMIN_PASSWORD=4vRQWgPGp3NVoQiYSF7WJtNuUmVj
+      # Flask configuration
+      - FLASK_ENV=production
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:7000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - bomb-network
+
+networks:
+  bomb-network:

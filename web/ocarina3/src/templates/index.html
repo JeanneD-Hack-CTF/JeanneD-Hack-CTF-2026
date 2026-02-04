@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Jeanne's Ocarina</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <!-- Bottom controls: hint and settings grouped together -->
+    <div class="bottom-controls">
+        <button id="hint-button" class="hint-btn" title="hint" aria-label="hint">
+            <img src="/static/sprites/ruby.webp" alt="hint" class="hint-icon" />
+        </button>
+        <button id="settings-button" class="settings-btn" title="settings">🔧</button>
+    </div>
+    <div class="game-container">
+        <h1 id="name-title">Jeanne's Ocarina</h1>
+        <div id="start-screen">
+            <p>Listen to the sequence of notes and reproduce it correctly.
+                <br>Each round adds one more note.
+                <br>You only have 5 seconds per round to complete the sequence!
+            </p>
+            <button id="start-button" class="start-btn">new-game-btn</button>
+        </div>
+        <div id="game-over-popup" class="popup hidden">
+            <div class="popup-content">
+                <h2 class="popup-title">Game Over</h2>
+                <p id="popup-message"></p>
+                <button onclick="window.location.reload()" class="popup-btn">Try Again</button>
+            </div>
+        </div>
+        <div id="hint-popup" class="hint-popup hidden" aria-hidden="true">
+            <div class="hint-popup-content">
+                <p id="hint-message">Five seconds seems too short for the 999th lullaby, huh ?<br>Well deal with it ;)</p>
+                <button id="hint-close" class="hint-popup-btn">OK</button>
+            </div>
+        </div>
+    <div id="game-screen">
+                <div class="game-info">
+                <div id="round-display">Round 1 / 99</div>
+            </div>
+            <div class="ocarina">
+            <button class="note" data-note="A">A</button>
+            <button class="note" data-note="B">B</button>
+            <button class="note" data-note="D">D</button>
+            <button class="note" data-note="E">E</button>
+            <button class="note" data-note="F">F</button>
+        </div>
+        </div>
+    </div>
+    <div class="signature">Made by kacihmd</div>
+    <!-- Settings popup -->
+    <div id="settings-popup" class="hint-popup hidden" aria-hidden="true">
+            <div class="hint-popup-content">
+            <label for="player-name-input">Enter your name:</label>
+            <input id="player-name-input" type="text" placeholder="Jeanne" maxlength="64" />
+            <div id="settings-error" class="settings-error" aria-live="polite"></div>
+            <div class="settings-actions">
+                <button id="settings-save" class="hint-popup-btn">Save</button>
+                <button id="settings-cancel" class="hint-popup-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+    <div id="key-popup" class="hint-popup hidden" aria-hidden="true">
+        <div class="hint-popup-content">
+            <label for="key-input">Enter the secret key:</label>
+            <input id="key-input" type="password" placeholder="Enter your secret key..." autocomplete="off" />
+            <div id="key-error" class="settings-error" aria-live="polite"></div>
+            <div class="settings-actions">
+                <button id="key-submit" class="hint-popup-btn">Start Game</button>
+                <button id="key-cancel" class="hint-popup-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+    <script src="/static/preload.js"></script>
+    <script src="/static/crypto.js"></script>
+    <script src="/static/game.js"></script>
+</body>
+</html>

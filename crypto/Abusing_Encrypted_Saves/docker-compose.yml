@@ -1,0 +1,10 @@
+# RPS 1/2 chall docker compose
+
+services:
+  rps-challenge:
+    build: .
+    container_name: rps_1
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+

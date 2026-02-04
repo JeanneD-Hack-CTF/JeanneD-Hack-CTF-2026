@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Snake - NeoPixel{% endblock %}
+
+{% block content %}
+<h2>🐍 Snake</h2>
+<div class="card">
+    <canvas id="snake-canvas" width="600" height="600"></canvas>
+    <p class="score">Score : <span id="score">0</span></p>
+    <div class="game-controls">
+        <p>← ↑ → ↓ : Déplacer | P : Pause</p>
+    </div>
+</div>
+<div class="actions">
+    <a href="{{ url_for('game') }}" class="btn secondary">🔙 Retour aux jeux</a>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='snake.js') }}"></script>
+{% endblock %}

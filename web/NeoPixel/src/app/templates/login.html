@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Connexion - NeoPixel{% endblock %}
+
+{% block content %}
+<h2>🔐 Connexion</h2>
+
+<div class="container">
+    <form id="loginForm">
+        <input type="text" id="username" name="username" placeholder="Nom d'utilisateur" required>
+        <input type="password" id="password" name="password" placeholder="Mot de passe" required>
+        <button type="submit" class="btn">Se connecter</button>
+    </form>
+    <p style="margin-top: 20px; color: rgba(0, 255, 255, 0.8);">Pas encore inscrit ? <a href="{{ url_for('register') }}">Créer un compte</a></p>
+    <div id="message"></div>
+</div>
+
+<div class="actions">
+    <a href="{{ url_for('index') }}" class="btn secondary">🏠 Retour à l'accueil</a>
+</div>
+
+<script>
+    document.getElementById('loginForm').addEventListener('submit', async function(event) {
+        event.preventDefault();
+
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+
+        const data = { username, password };
+
+        try {
+            const response = await fetch('/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            const responseText = await response.text();
+
+            if (response.ok && responseText.includes("Connexion réussie")) {
+                window.location.href = '/profil';
+            } else {
+                document.getElementById('message').innerHTML = `<div class="error">${responseText}</div>`;
+            }
+        } catch (error) {
+            console.error('Erreur:', error);
+            document.getElementById('message').innerHTML = '<div class="error">Erreur de connexion. Veuillez réessayer.</div>';
+        }
+    });
+</script>
+{% endblock %}

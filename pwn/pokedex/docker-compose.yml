@@ -1,0 +1,8 @@
+services:
+  pokedex:
+    image: pokedex:latest
+    restart: unless-stopped
+    # Required for nsjail to work properly
+    privileged: true 
+    ports:
+      - "9002:9000"

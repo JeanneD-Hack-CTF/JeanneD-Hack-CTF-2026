@@ -1,0 +1,259 @@
+services:
+  proxy:
+    image: traefik:v3.2
+    container_name: traefik-reverse-proxy
+    # DESACTIVATE api.insecure on PROD !!!
+    command: --providers.docker
+    ports:
+      - "80:80"
+    depends_on:
+      - neopixel
+      - http_methods_dungeon
+      - intro
+      - noshare1
+      - noshare2
+      - noshare3
+      - ocarina1
+      - ocarina2
+      - ocarina3
+      - world_of_shellcraft
+      - cybergames_store
+      # - betapp  # Temporairement désactivé
+    volumes:
+      # So that Traefik can listen to the Docker events
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      challenge_web_net:
+        ipv4_address: 10.5.0.5
+
+  # NeoPixel - NoSQL Injection Bypass Challenge
+  neopixel:
+    build:
+      context: ./NeoPixel/src
+      dockerfile: Dockerfile
+    container_name: neopixel
+    labels:
+      - "traefik.http.routers.neopixel.rule=Host(`neopixel.web.jeanne-hack-ctf.org`)"
+      - "traefik.http.services.neopixel.loadbalancer.server.port=5000"
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:5000/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      challenge_web_net:
+        ipv4_address: 10.5.0.11
+
+  # HTTP Methods Dungeon
+  http_methods_dungeon:
+    build:
+      context: ./http_methods_dungeon/src
+      dockerfile: Dockerfile
+    container_name: http_methods_dungeon
+    labels:
+      - "traefik.http.routers.http_methods_dungeon.rule=Host(`http_methods_dungeon.web.jeanne-hack-ctf.org`)"
+      - "traefik.http.services.http_methods_dungeon.loadbalancer.server.port=80"
+    networks:
+      challenge_web_net:
+        ipv4_address: 10.5.0.12
+
+  # Intro Challenge
+  intro:
+    build:
+      context: ./intro
+      dockerfile: Dockerfile
+    container_name: intro
+    labels:
+      - "traefik.http.routers.intro.rule=Host(`intro.web.jeanne-hack-ctf.org`)"
+      - "traefik.http.services.intro.loadbalancer.server.port=5000"
+    networks:
+      challenge_web_net:
+        ipv4_address: 10.5.0.13
+
+  # NoShare 1
+  noshare1:
+    build:
+      context: ./noshare1/src
+      dockerfile: Dockerfile
+    container_name: noshare1
+    labels:
+      - "traefik.http.routers.noshare1.rule=Host(`noshare1.web.jeanne-hack-ctf.org`)"
+      - "traefik.http.services.noshare1.loadbalancer.server.port=5000"
+    extra_hosts:
+      - "public.pacman:127.0.0.13"
+      - "secret.pacman:127.0.0.1"
+    networks:
+      challenge_web_net:
+        ipv4_address: 10.5.0.14
+
+  # NoShare 2
+  noshare2:
+    build:
+      context: ./noshare2/src
+      dockerfile: Dockerfile
+    container_name: noshare2
+    labels:
+      - "traefik.http.routers.noshare2.rule=Host(`noshare2.web.jeanne-hack-ctf.org`)"
+      - "traefik.http.services.noshare2.loadbalancer.server.port=5000"
+    extra_hosts:
+      - "public.pacman:127.0.0.13"
+      - "secret.pacman:127.0.0.1"
+    networks:
+      challenge_web_net:
+        ipv4_address: 10.5.0.15
+
+  # NoShare 3
+  noshare3:
+    build:
+      context: ./noshare3/src
+      dockerfile: Dockerfile
+    container_name: noshare3
+    labels:
+      - "traefik.http.routers.noshare3.rule=Host(`noshare3.web.jeanne-hack-ctf.org`)"
+      - "traefik.http.services.noshare3.loadbalancer.server.port=5000"
+    dns:
+      - 10.10.10.10
+    extra_hosts:
+      - "public.pacman:127.0.0.13"
+      - "secret.pacman:127.0.0.1"
+    networks:
+      challenge_web_net:
+        ipv4_address: 10.5.0.16
+
+  # Ocarina 1
+  ocarina1:
+    build:
+      context: ./ocarina1/src
+      dockerfile: Dockerfile
+    container_name: ocarina1
+    labels:
+      - "traefik.http.routers.ocarina1.rule=Host(`ocarina1.web.jeanne-hack-ctf.org`)"
+      - "traefik.http.services.ocarina1.loadbalancer.server.port=8000"
+    networks:
+      challenge_web_net:
+        ipv4_address: 10.5.0.17
+
+  # Ocarina 2
+  ocarina2:
+    build:
+      context: ./ocarina2/src
+      dockerfile: Dockerfile
+    container_name: ocarina2
+    labels:
+      - "traefik.http.routers.ocarina2.rule=Host(`ocarina2.web.jeanne-hack-ctf.org`)"
+      - "traefik.http.services.ocarina2.loadbalancer.server.port=8000"
+    networks:
+      challenge_web_net:
+        ipv4_address: 10.5.0.18
+
+  # Ocarina 3
+  ocarina3:
+    build:
+      context: ./ocarina3/src
+      dockerfile: Dockerfile
+    container_name: ocarina3
+    labels:
+      - "traefik.http.routers.ocarina3.rule=Host(`ocarina3.web.jeanne-hack-ctf.org`)"
+      - "traefik.http.services.ocarina3.loadbalancer.server.port=8000"
+    networks:
+      challenge_web_net:
+        ipv4_address: 10.5.0.19
+
+  # World of ShellCraft
+  world_of_shellcraft:
+    build:
+      context: ./World_of_ShellCraft/src
+      dockerfile: Dockerfile
+    container_name: world_of_shellcraft
+    labels:
+      - "traefik.http.routers.world_of_shellcraft.rule=Host(`world_of_shellcraft.web.jeanne-hack-ctf.org`)"
+      - "traefik.http.services.world_of_shellcraft.loadbalancer.server.port=80"
+    networks:
+      challenge_web_net:
+        ipv4_address: 10.5.0.9
+
+  # CyberGames Store
+  cybergames_store:
+    build:
+      context: ./cybergames_store/src
+      dockerfile: Dockerfile
+    container_name: cybergames_store
+    labels:
+      - "traefik.http.routers.cybergames_store.rule=Host(`cybergames_store.web.jeanne-hack-ctf.org`)"
+      - "traefik.http.services.cybergames_store.loadbalancer.server.port=80"
+    command: /bin/bash /usr/local/bin/start.sh
+    networks:
+      challenge_web_net:
+        ipv4_address: 10.5.0.10
+
+  # BetApp - MySQL Database (temporairement désactivé)
+  # betapp_mysql:
+  #   image: mysql:8.1
+  #   container_name: betapp_mysql
+  #   restart: always
+  #   environment:
+  #     MYSQL_RANDOM_ROOT_PASSWORD: true
+  #     MYSQL_USER: user
+  #     MYSQL_PASSWORD: password
+  #     MYSQL_DATABASE: betapp
+  #   healthcheck:
+  #     test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+  #     start_period: 30s
+  #     interval: 5s
+  #     timeout: 5s
+  #     retries: 10
+  #   networks:
+  #     challenge_web_net:
+  #       ipv4_address: 10.5.0.20
+
+  # BetApp - Redis (temporairement désactivé)
+  # betapp_redis:
+  #   image: redis:7-alpine
+  #   container_name: betapp_redis
+  #   restart: always
+  #   networks:
+  #     challenge_web_net:
+  #       ipv4_address: 10.5.0.21
+
+  # BetApp - Web Application (temporairement désactivé)
+  # betapp:
+  #   build:
+  #     context: ./BetApp/src
+  #     dockerfile: Dockerfile
+  #   container_name: betapp
+  #   environment:
+  #     - FLASK_ENV=production
+  #   restart: unless-stopped
+  #   depends_on:
+  #     betapp_mysql:
+  #       condition: service_healthy
+  #     betapp_redis:
+  #       condition: service_started
+  #   command: bash -c "python init_app.py && gunicorn --bind=0.0.0.0:5000 --workers 4 server:app"
+  #   labels:
+  #     - "traefik.http.routers.betapp.rule=Host(`betapp.web.jeanne-hack-ctf.org`)"
+  #     - "traefik.http.services.betapp.loadbalancer.server.port=5000"
+  #   networks:
+  #     challenge_web_net:
+  #       ipv4_address: 10.5.0.22
+
+  # Menu - Nginx serving index.html
+  menu:
+    image: nginx:latest
+    container_name: menu
+    labels:
+      - "traefik.http.routers.menu.rule=Host(`menu.web.jeanne-hack-ctf.org`)"
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html
+    networks:
+      challenge_web_net:
+        ipv4_address: 10.5.0.23
+
+networks:
+  challenge_web_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.5.0.0/16
+          gateway: 10.5.0.1

@@ -1,0 +1,8 @@
+services:
+  sum_service:
+    image: sum_service:latest
+    restart: unless-stopped
+    # Required for nsjail to work properly
+    privileged: true 
+    ports:
+      - "9000:9000"

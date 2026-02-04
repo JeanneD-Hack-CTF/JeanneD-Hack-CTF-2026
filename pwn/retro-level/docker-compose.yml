@@ -1,0 +1,8 @@
+services:
+  retro_level:
+    image: retro_level:latest
+    restart: unless-stopped
+    # Required for nsjail to work properly
+    privileged: true 
+    ports:
+      - "9001:9000"

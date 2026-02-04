@@ -1,0 +1,7 @@
+services:
+  guess-my-pokemon:
+    build: ./src
+    container_name: guess-pkmn-1
+    ports:
+      - "5000:80"
+    restart: unless-stopped

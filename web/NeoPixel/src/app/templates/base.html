@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>{% block title %}NeoPixel: Retro Arena{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="crt">
+        <header>
+            <div class="header-container">
+                <h1 class="site-title"><a class="logo" href="{{ url_for('index') }}">🕹️ NeoPixel</a></h1>
+                <nav class="main-nav">
+                    <a href="{{ url_for('index') }}">🏠 Accueil</a>
+                    <a href="{{ url_for('game') }}">👾 Jeux</a>
+                    {% if 'username' in session %}
+                        <a href="{{ url_for('profil') }}">👤 Profil</a>
+                        <a href="{{ url_for('logout') }}">🚪 Déconnexion</a>
+                    {% else %}
+                        <a href="{{ url_for('login') }}">🔐 Connexion</a>
+                        <a href="{{ url_for('register') }}">✨ Inscription</a>
+                    {% endif %}
+                </nav>
+            </div>
+        </header>
+
+        <main class="page">
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer>
+            <p>&copy; 2025 NeoPixel: Retro Arena — Insert Coin to Begin</p>
+        </footer>
+    </div>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

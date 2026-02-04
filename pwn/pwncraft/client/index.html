@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PwnCraft</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="module" src="game.js"></script>
+</head>
+<body>
+  <div id="game-container" style="display: flex; flex-direction: column; align-items: center;">
+
+    <img src="textures/pwncraft.PNG" style="padding: 100px 0 50px 0"/>
+
+    <canvas id="gameCanvas" width="800" height="400"></canvas>
+
+    <div id="instructions" style="color: white; font-family: 'Press Start 2P', monospace; 
+                                text-align: center; margin-top: 15px; max-width: 600px;">
+      <p>Arrow Keys or Q/D: Move Left/Right</p>
+      <p>Space: Jump</p>
+      <p>Left Click: Destroy Block</p>
+      <p>Right Click: Place Block</p>
+      <p>Click block in inventory to select block type</p>
+    </div>
+  </div>
+</body>
+</html>
